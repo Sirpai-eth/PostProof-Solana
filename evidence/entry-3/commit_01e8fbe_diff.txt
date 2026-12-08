@@ -1,0 +1,35 @@
+commit 01e8fbe4d83e42859856ec16df45547d6d3ff157
+message: Harden live analysis runtime
+parent: b975db72f892c4403f1699e4c76eaad535554270
+file: worker/index.js
+changes: 13 additions, 12 deletions
+
+Key verified changes:
+
+1. Timestamp parsing now distinguishes Unix seconds from Unix milliseconds and rejects invalid dates.
+
+2. The analysis path no longer depends on caches.default:
+
+- const cacheKey = new Request(new URL(`/__postproof_cache/${address}`, request.url).toString());
+- const cache = typeof caches !== "undefined" ? caches.default : null;
+- if (cache) {
+-   const cached = await cache.match(cacheKey);
+-   if (cached) return cached;
+- }
+
+3. The response is returned directly instead of being written through the runtime cache.
+
+4. POST /api/analyze now has an explicit error boundary:
+
++ try {
++   return await analyze(request, env, ctx);
++ } catch (error) {
++   console.error("PostProof analysis failed", error);
++   return json({
++     error: "PostProof could not process this token right now",
++     code: "INTERNAL_ERROR",
++   }, 500);
++ }
+
+Canonical commit:
+https://github.com/Sirpai-eth/PostProof-Solana/commit/01e8fbe4d83e42859856ec16df45547d6d3ff157

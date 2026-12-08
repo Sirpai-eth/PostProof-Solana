@@ -1,0 +1,90 @@
+{
+  "title": "PostProof controlled runtime reproduction",
+  "generatedAt": "2026-12-08T22:39:32.819Z",
+  "conditions": {
+    "apiKey": "redacted dummy value",
+    "upstream": "deterministic mocked CoinGecko-shaped responses",
+    "runtimeDifference": "Cache API exists but rejects match(), matching the unsupported capability removed by the patch"
+  },
+  "historicalCommit": "b975db72f892c4403f1699e4c76eaad535554270",
+  "patchedCommit": "01e8fbe4d83e42859856ec16df45547d6d3ff157",
+  "runs": [
+    {
+      "label": "historical",
+      "health": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "configured": true
+        }
+      },
+      "analysis": {
+        "status": 500,
+        "body": {
+          "error": "Unhandled worker exception",
+          "detail": "Cache API unavailable in this runtime"
+        }
+      }
+    },
+    {
+      "label": "patched",
+      "health": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "configured": true
+        }
+      },
+      "analysis": {
+        "status": 200,
+        "body": {
+          "token": {
+            "address": "So11111111111111111111111111111111111111112",
+            "name": "Wrapped SOL",
+            "symbol": "SOL",
+            "imageUrl": null,
+            "coinGeckoId": null,
+            "gtVerified": null,
+            "gtScore": 90
+          },
+          "market": {
+            "priceUsd": 145.2,
+            "marketCapUsd": 79200000000,
+            "fdvUsd": 79200000000,
+            "volume24hUsd": 1250000000,
+            "tokenSideReserveUsd": 990000000,
+            "lastTradeAt": null
+          },
+          "controls": {
+            "mintAuthority": "disabled",
+            "freezeAuthority": "disabled",
+            "developerHoldingPct": null
+          },
+          "holders": {
+            "count": 1000000,
+            "top10Pct": 21.2,
+            "next10Pct": 7.5,
+            "restPct": 71.3,
+            "lastUpdatedAt": null,
+            "status": "available_beta"
+          },
+          "topPool": null,
+          "evidence": {
+            "capturedAt": "2026-12-08T22:39:32.831Z",
+            "network": "solana",
+            "dataProvider": "CoinGecko API",
+            "endpoints": [
+              "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112",
+              "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info"
+            ],
+            "caveats": [
+              "Holder data is beta and includes all wallet types.",
+              "Unavailable market cap is not replaced with FDV.",
+              "Token-side reserve is not total two-sided pool liquidity."
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

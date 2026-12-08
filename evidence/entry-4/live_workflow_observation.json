@@ -1,0 +1,57 @@
+{
+  "title": "PostProof live beginner-workflow observation",
+  "public_app": "https://postproof-solana-vanz.woodymap64.chatgpt.site/",
+  "observed_display_time_utc": "2026-12-08 22:46 UTC",
+  "observed_display_time_wib": "2026-12-09 05:46 WIB",
+  "workflow": {
+    "starting_state": "Public app loaded with an empty Solana token input",
+    "step_1": "Use wrapped SOL example populated the mint",
+    "step_2": "Check evidence submitted the analysis",
+    "ending_state": "A visible evidence result with metrics, six claim checks, capture time, source attribution, and caveats",
+    "user_actions": 2,
+    "claim_checks": 6,
+    "campaign_claim": "Completed in under one minute"
+  },
+  "timing_note": {
+    "measured_browser_flow_ms": 383,
+    "used_in_campaign_copy": false,
+    "reason": "The same token had already been requested in the browser session, so the number may benefit from a short-lived response cache. The campaign uses only the conservative under-one-minute observation."
+  },
+  "input": {
+    "network": "solana",
+    "token": "Wrapped SOL",
+    "symbol": "SOL",
+    "mint": "So11111111111111111111111111111111111111112",
+    "thresholds": {
+      "minimum_volume_24h_usd": 50000,
+      "minimum_requested_token_reserve_usd": 25000,
+      "maximum_top10_holder_share_pct": 35
+    }
+  },
+  "visible_metrics": {
+    "price_usd_display": "$59.93",
+    "volume_24h_usd_display": "$2.26B",
+    "requested_token_reserve_usd_display": "$16.05B",
+    "verified_market_cap_usd_display": "$829.74M",
+    "holders_display": "4.37M",
+    "top10_holder_share_pct": 59.19,
+    "gt_score": 89.6,
+    "last_trade": "Unavailable"
+  },
+  "claim_checks": [
+    {"claim": "24h volume meets $50K minimum", "status": "supported"},
+    {"claim": "Requested-token reserve meets $25K minimum", "status": "supported"},
+    {"claim": "Top-10 supply share is at or below 35%", "status": "contradicted"},
+    {"claim": "Mint authority is disabled", "status": "supported"},
+    {"claim": "Freeze authority is disabled", "status": "supported"},
+    {"claim": "Verified market cap is available", "status": "supported"}
+  ],
+  "boundaries": [
+    "The values are a timestamped observation and may change.",
+    "Supported or contradicted refers only to each configured claim rule.",
+    "The result is not a safety, quality, investment, or return verdict.",
+    "Requested-token reserve is not total two-sided liquidity.",
+    "Holder data is beta and includes all wallet types.",
+    "The video visual is a faithful reconstruction from the live DOM observation and the public app code, not an uncut browser recording."
+  ]
+}
