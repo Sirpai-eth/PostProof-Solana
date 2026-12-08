@@ -348,7 +348,10 @@ const page = String.raw`<!doctype html>
       .token-fallback { display: grid; place-items: center; color: #07100d; background: var(--lime); font-weight: 900; }
       .token-name { margin: 0; font-size: 1.25rem; letter-spacing: -.02em; }
       .token-address { max-width: 500px; margin: 4px 0 0; overflow: hidden; color: var(--muted); font-family: ui-monospace, monospace; font-size: .76rem; text-overflow: ellipsis; white-space: nowrap; }
+      .source-meta { display: grid; justify-items: end; gap: 5px; }
       .capture-time { color: var(--muted); font-size: .78rem; text-align: right; }
+      .source-credit { color: #dfffa0; font-size: .78rem; font-weight: 750; text-decoration: none; }
+      .source-credit:hover { text-decoration: underline; }
 
       .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
       .metric { min-height: 112px; padding: 17px; background: rgba(7,16,13,.66); border: 1px solid var(--line); border-radius: 16px; }
@@ -388,6 +391,7 @@ const page = String.raw`<!doctype html>
         .thresholds, .notes { grid-template-columns: 1fr; }
         .metric-grid { grid-template-columns: repeat(2, 1fr); }
         .result-head { align-items: flex-start; flex-direction: column; }
+        .source-meta { justify-items: start; }
         .capture-time { text-align: left; }
       }
       @media (max-width: 520px) {
@@ -463,7 +467,10 @@ const page = String.raw`<!doctype html>
                 <p class="token-address" id="token-address-result"></p>
               </div>
             </div>
-            <div class="capture-time" id="capture-time"></div>
+            <div class="source-meta">
+              <div class="capture-time" id="capture-time"></div>
+              <a class="source-credit" href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">Powered by CoinGecko API</a>
+            </div>
           </div>
 
           <div class="metric-grid" id="metric-grid"></div>
@@ -491,7 +498,7 @@ const page = String.raw`<!doctype html>
     <footer class="shell footer">
       <span>Built during Long Tail by <a href="https://x.com/vanzdoteth" target="_blank" rel="noreferrer">@vanzdoteth</a></span>
       <div class="footer-links">
-        <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">Data provided by CoinGecko API</a>
+        <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">Powered by CoinGecko API</a>
         <a href="https://superteam.fun/earn/hackathon/long-tail" target="_blank" rel="noreferrer">Long Tail Hackathon</a>
       </div>
     </footer>
@@ -683,7 +690,7 @@ const page = String.raw`<!doctype html>
           "Claim evidence:",
         ];
         lastChecks.forEach((item) => lines.push("- " + item.status.toUpperCase() + ": " + item.title + " — " + item.detail));
-        lines.push("", "Data provided by CoinGecko API", "PostProof by @vanzdoteth");
+        lines.push("", "Powered by CoinGecko API", "PostProof by @vanzdoteth");
         return lines.join("\n");
       }
 
@@ -756,7 +763,7 @@ const page = String.raw`<!doctype html>
         ctx.fillStyle = "#93a99d";
         ctx.font = "22px system-ui";
         ctx.fillText("Captured " + formatTime(lastResult.evidence.capturedAt), 70, 890);
-        ctx.fillText("Data provided by CoinGecko API", 70, 930);
+        ctx.fillText("Powered by CoinGecko API", 70, 930);
         ctx.textAlign = "right";
         ctx.fillStyle = "#dfffa0";
         ctx.font = "700 22px system-ui";
