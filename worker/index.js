@@ -41,7 +41,9 @@ function asTimestamp(value) {
   if (!value) return null;
   const numeric = Number(value);
   if (Number.isFinite(numeric)) {
-    return new Date(numeric * 1000).toISOString();
+    const milliseconds = numeric < 1_000_000_000_000 ? numeric * 1000 : numeric;
+    const parsed = new Date(milliseconds);
+    return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
   }
   const parsed = new Date(value);
   return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
@@ -171,13 +173,6 @@ async function analyze(request, env, ctx) {
     }, 503);
   }
 
-  const cacheKey = new Request(new URL(`/__postproof_cache/${address}`, request.url).toString());
-  const cache = typeof caches !== "undefined" ? caches.default : null;
-  if (cache) {
-    const cached = await cache.match(cacheKey);
-    if (cached) return cached;
-  }
-
   const paths = [
     `/onchain/networks/solana/tokens/${encodeURIComponent(address)}?include=top_pools&include_composition=true`,
     `/onchain/networks/solana/tokens/${encodeURIComponent(address)}/info`,
@@ -201,9 +196,7 @@ async function analyze(request, env, ctx) {
   }
 
   const payload = transform(address, tokenDataPayload, tokenInfoPayload);
-  const response = json(payload, 200, { "cache-control": "public, max-age=30, s-maxage=90" });
-  if (cache) ctx?.waitUntil?.(cache.put(cacheKey, response.clone()));
-  return response;
+  return json(payload, 200, { "cache-control": "public, max-age=30, s-maxage=90" });
 }
 
 const page = String.raw`<!doctype html>
@@ -819,7 +812,15 @@ export default {
     }
 
     if (request.method === "POST" && url.pathname === "/api/analyze") {
-      return analyze(request, env, ctx);
+      try {
+        return await analyze(request, env, ctx);
+      } catch (error) {
+        console.error("PostProof analysis failed", error);
+        return json({
+          error: "PostProof could not process this token right now",
+          code: "INTERNAL_ERROR",
+        }, 500);
+      }
     }
 
     return new Response("Not found", { status: 404, headers: securityHeaders });
